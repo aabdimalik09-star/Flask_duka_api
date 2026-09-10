@@ -5,10 +5,14 @@ from sqlalchemy import String, Integer, Float
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
+from datetime import datetime
+from sqlalchemy import DateTime
+
 
 
 class Base(DeclarativeBase):
     pass
+
 
 class User(Base):
     
@@ -18,6 +22,7 @@ class User(Base):
     full_name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(100))
     password: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime,default=datetime.now)
 
 
 class Product(Base):
@@ -36,6 +41,8 @@ class Sale(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     total_amount: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
 
 class SaleDetail(Base):
     __tablename__ = "sale_details"
@@ -44,7 +51,7 @@ class SaleDetail(Base):
     sale_id: Mapped[int] = mapped_column(ForeignKey("sales.id"))
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
     quantity: Mapped[int] = mapped_column(Integer)
-    unit_price: Mapped[float] = mapped_column(Float)
+
 
 class Purchase(Base):
     __tablename__ = "purchases"
@@ -53,11 +60,14 @@ class Purchase(Base):
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
     quantity: Mapped[int] = mapped_column(Integer)
     total_cost: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
 
 class Payment(Base):
-    __tablename__ = "payments"
+   __tablename__ = "payments"
     
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    sale_id: Mapped[int] = mapped_column(ForeignKey("sales.id"))
-    amount: Mapped[float] = mapped_column(Float)
-    payment_method: Mapped[str] = mapped_column(String(50))
+   id: Mapped[int] = mapped_column(Integer, primary_key=True)
+   sale_id: Mapped[int] = mapped_column(ForeignKey("sales.id"))
+   amount: Mapped[float] = mapped_column(Float)
+   payment_method: Mapped[str] = mapped_column(String(50))
+   created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
